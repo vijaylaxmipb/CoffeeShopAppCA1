@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoffeeShopAppCA1.Views.CheckoutPage"
+             Title="Checkout">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <Label Text="Order Summary" FontSize="22" />
+
+            <Label x:Name="orderNumberLabel" FontSize="16" />
+
+            <Editor x:Name="receiptEditor"
+                    AutoSize="TextChanges"
+                    IsReadOnly="True"
+                    HeightRequest="180"/>
+
+            <Label x:Name="totalLabel" FontSize="18" />
+
+            <Label Text="Customer Details" FontSize="20" />
+
+            <Entry x:Name="nameEntry" Placeholder="Customer name" />
+            <Entry x:Name="phoneEntry" Placeholder="Telephone" Keyboard="Telephone" />
+
+            <Button Text="Place Order" Clicked="PlaceOrderClicked" />
+            <Button Text="Back" Clicked="BackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,56 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CoffeeShopAppCA1.Views.CartPage"
+             Title="Cart">
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+
+        <Label Text="Your Basket" FontSize="22" />
+
+        <CollectionView x:Name="cartList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Remove"
+                                           BackgroundColor="Red"
+                                           Invoked="OnRemoveInvoked"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border StrokeThickness="1" Padding="10" Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label Text="{Binding Item.Name}" FontSize="18" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding LineTotal, StringFormat='€{0:F2}'}"
+                                       FontSize="18" />
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding Quantity, StringFormat='Qty: {0}'}" />
+                            </Grid>
+                        </Border>
+
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid ColumnDefinitions="*,Auto" Padding="0,10,0,0">
+            <Label Text="Total:" FontSize="20"/>
+            <Label x:Name="totalLabel" Grid.Column="1" FontSize="20"/>
+        </Grid>
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Back to Categories" Clicked="BackClicked" />
+            <Button Text="Checkout" Clicked="CheckoutClicked" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
